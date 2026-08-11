@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge ATS — Intelligent Resume Optimization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dot-grid-bg"></div>
+
+    <div class="app-layout">
+        <header class="navbar">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <img src="logo.png" alt="SkillBridge ATS Logo" class="brand-logo-img">
+                </div>
+                <div class="logo-text-group">
+                    <span class="brand-title">SkillBridge <span class="brand-accent">ATS</span></span>
+                    <span class="brand-subtitle">Resume Screener & Portfolio Generator</span>
+                </div>
+            </div>
+            <span class="pill-badge">LangChain + Gemini 1.5</span>
+        </header>
+
+        <main class="content-container">
+            <section class="hero">
+                <span class="hero-tag">Smart Skill-Gap Analysis</span>
+                <h1>Connect the pieces. Bridge the gaps. Clear the ATS filters.</h1>
+                <p>Upload your resume to receive contextual domain scoring, concrete formatting suggestions, and custom mini-projects to complete your portfolio.</p>
+            </section>
+
+            <form id="uploadForm" class="glass-card upload-section">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="domainSelect">Target Industry Domain / Role Track</label>
+                        <select id="domainSelect">
+                            <option value="" selected>-- Select Main Industry Field --</option>
+                            <option value="Computer Science & Software Engineering">Computer Science & Software Engineering</option>
+                            <option value="Data, AI & Analytics">Data, AI & Machine Learning</option>
+                            <option value="Finance, Accounting & FinTech">Finance, Accounting & FinTech</option>
+                            <option value="Hardware, Electrical & Embedded Engineering">Hardware, Electrical & Embedded Engineering</option>
+                            <option value="Marketing, E-Commerce & Growth">Marketing, E-Commerce & Growth</option>
+                            <option value="Product, Design & Project Management">Product, Design & Project Management</option>
+                            <option value="Healthcare, BioTech & Life Sciences">Healthcare, BioTech & Life Sciences</option>
+                            <option value="Business, Consulting & Strategy">Business, Consulting & Strategy</option>
+                        </select>
+
+                        <!-- Custom Domain Tags / Chip Container -->
+                        <div class="custom-domain-wrapper">
+                            <label class="sub-label">Custom Roles / Domain Keywords (Optional)</label>
+                            <div class="tag-input-container" id="tagInputContainer">
+                                <div id="chipsWrapper" class="chips-wrapper"></div>
+                                <input type="text" id="customTagInput" placeholder="Type custom domain/role & press Enter..." />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Upload PDF Resume</label>
+                        <label for="resumeFile" class="file-dropzone" id="dropzone">
+                            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            </svg>
+                            <span id="fileLabel">Drag PDF here or <strong class="link-text">browse files</strong></span>
+                            <input type="file" id="resumeFile" accept="application/pdf" required />
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-primary">
+                    <span>Evaluate & Generate Projects</span>
+                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div id="loading" class="glass-card loading-state hidden">
+                <div class="blocks-spinner">
+                    <div class="block b1"></div>
+                    <div class="block b2"></div>
+                    <div class="block b3"></div>
+                </div>
+                <p>Parsing resume sections & querying LangChain domain pipeline...</p>
+            </div>
+
+            <section id="results" class="results-layout hidden">
+                <div class="glass-card score-hero">
+                    <div class="score-container">
+                        <div id="scoreDisplay" class="score-number">0%</div>
+                        <span class="score-label">ATS Compatibility</span>
+                    </div>
+                    <div class="score-summary">
+                        <h3>Domain Alignment Diagnosis</h3>
+                        <p id="domainMatchText"></p>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <span class="header-icon block-blue">⚡</span>
+                            <h3>Recommended Resume Adjustments</h3>
+                        </div>
+                        <ul id="changesList" class="spaced-list"></ul>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <span class="header-icon block-amber">🧩</span>
+                            <h3>Identified Skill Gaps</h3>
+                        </div>
+                        <div id="missingSkills" class="tags-wrapper"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="header-icon block-green">💡</span>
+                        <h3>Suggested Portfolio Mini-Projects</h3>
+                    </div>
+                    <div id="projectsList" class="projects-grid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
